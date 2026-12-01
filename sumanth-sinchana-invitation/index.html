@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f3e9">
+  <meta name="description" content="Celebrate the wedding and reception of Sumanth Jain and Sinchana P Jain.">
+  <title>Sumanth Jain & Sinchana P Jain | Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #faf6ed; --ink: #493326; --muted: #8b735d;
+      --gold: #b78b43; --line: #dfc99e; --white: rgba(255,255,255,.58);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background:
+        radial-gradient(ellipse at 10% 8%, rgba(220,197,151,.20), transparent 35%),
+        radial-gradient(ellipse at 90% 80%, rgba(220,197,151,.17), transparent 32%), var(--paper);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .page { width: min(100% - 28px, 1040px); margin: 22px auto; border: 1px solid var(--line); padding: clamp(12px, 3vw, 30px); position: relative; overflow: hidden; }
+    .page:before, .page:after { content: "✧"; position: absolute; color: #c6a66b; font-size: 30px; opacity: .65; }
+    .page:before { top: 12px; left: 14px; } .page:after { right: 14px; bottom: 12px; }
+    .hero { text-align: center; }
+    .eyebrow { font: 500 10px/1.8 Montserrat, sans-serif; letter-spacing: .27em; text-transform: uppercase; color: var(--muted); }
+    .hero-image { display: block; width: min(100%, 760px); max-height: 680px; object-fit: contain; margin: 12px auto 4px; mix-blend-mode: multiply; }
+    h1 { font-size: clamp(44px, 8vw, 86px); line-height: .92; font-weight: 500; margin: 12px 0 5px; }
+    .amp { color: var(--gold); font-family: 'Great Vibes', cursive; font-size: clamp(38px, 6vw, 58px); line-height: 1; margin: 5px 0; }
+    .intro { font: 500 10px Montserrat, sans-serif; letter-spacing: .25em; color: var(--muted); margin: 18px 0 26px; }
+    .flourish { display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--gold); margin: 20px auto; }
+    .flourish:before, .flourish:after { content: ""; height: 1px; width: min(22vw, 130px); background: var(--line); }
+    .events { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; margin: 22px auto; }
+    .event { border: 1px solid var(--gold); border-radius: 5px; background: var(--white); padding: clamp(18px, 3vw, 28px) 16px; text-align: center; }
+    .event h2 { font-size: 23px; font-weight: 600; letter-spacing: .11em; margin: 0 0 12px; }
+    .date { font-size: clamp(27px, 4vw, 38px); line-height: 1; font-weight: 600; }
+    .daytime { font-size: 21px; margin: 9px 0 13px; }
+    .venue { font-size: 21px; line-height: 1.15; }
+    .address { font-size: 17px; color: var(--muted); margin-top: 5px; }
+    .map-link, .action {
+      display: inline-block; margin-top: 17px; padding: 10px 17px; border: 1px solid var(--gold);
+      border-radius: 30px; color: var(--ink); text-decoration: none; font: 500 10px Montserrat, sans-serif;
+      letter-spacing: .08em; transition: .2s ease;
+    }
+    .map-link:hover, .action:hover { background: #efe3cc; transform: translateY(-2px); }
+    .countdown-wrap { text-align: center; margin: 34px 0 24px; }
+    .countdown-title { font-size: 29px; margin: 0 0 15px; font-weight: 500; }
+    .countdowns { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+    .countdown { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 8px; }
+    .countdown strong { display: block; font-size: 17px; font-weight: 600; margin-bottom: 9px; }
+    .digits { display: flex; justify-content: center; gap: clamp(7px, 2vw, 18px); }
+    .digit b { display: block; font-size: clamp(22px, 4vw, 34px); font-weight: 500; }
+    .digit small { font: 9px Montserrat, sans-serif; color: var(--muted); letter-spacing: .08em; }
+    .closing { text-align: center; font-family: 'Great Vibes', cursive; font-size: clamp(30px, 5vw, 45px); color: #75543a; margin: 30px 0 12px; }
+    .actions { text-align: center; padding-bottom: 15px; }
+    .action { cursor: pointer; background: transparent; margin: 5px; }
+    footer { text-align: center; color: var(--muted); font: 9px Montserrat, sans-serif; letter-spacing: .16em; margin-top: 15px; }
+    @media (max-width: 650px) {
+      .events, .countdowns { grid-template-columns: 1fr; }
+      .hero-image { max-height: none; }
+      .page { margin: 8px auto; width: calc(100% - 16px); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero, .event, .countdown-wrap { animation: rise .8s ease both; }
+      .event:nth-child(2) { animation-delay: .12s; }
+      @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow">Together with their families</div>
+      <img class="hero-image" src="assets/couple-illustration.png" alt="Cartoon-style illustration of Sumanth and Sinchana">
+      <div class="eyebrow">Joyfully invite you to celebrate</div>
+      <h1>Sumanth Jain</h1>
+      <div class="amp">&</div>
+      <h1>Sinchana P Jain</h1>
+      <p class="intro">TWO HEARTS · ONE BEAUTIFUL BEGINNING</p>
+    </section>
+
+    <div class="flourish">✧</div>
+    <section class="events" aria-label="Wedding events">
+      <article class="event">
+        <h2>THE WEDDING</h2>
+        <div class="date">25 December 2026</div>
+        <div class="daytime">Friday · 12:25 PM</div>
+        <div class="venue">Kannada Bhavana</div>
+        <div class="address">Near Swaraj Maidan, Moodbidri</div>
+        <a class="map-link" href="https://maps.app.goo.gl/q9sEznyYAqxjq9qK7" target="_blank" rel="noopener">VIEW WEDDING LOCATION ↗</a>
+      </article>
+      <article class="event">
+        <h2>THE RECEPTION</h2>
+        <div class="date">27 December 2026</div>
+        <div class="daytime">Sunday · 12:30 PM</div>
+        <div class="venue">Togatavera Convention Hall</div>
+        <div class="address">MCC A Block, Davangere</div>
+        <a class="map-link" href="https://maps.app.goo.gl/RfJASJrzqF9Zt1uQ7" target="_blank" rel="noopener">VIEW RECEPTION LOCATION ↗</a>
+      </article>
+    </section>
+
+    <section class="countdown-wrap">
+      <h2 class="countdown-title">The celebration begins in</h2>
+      <div class="countdowns">
+        <div class="countdown">
+          <strong>Wedding Day</strong>
+          <div class="digits" id="wedding-countdown"></div>
+        </div>
+        <div class="countdown">
+          <strong>Reception Day</strong>
+          <div class="digits" id="reception-countdown"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="flourish">♡</div>
+    <div class="closing">We look forward to celebrating with you!</div>
+    <div class="actions">
+      <button class="action" id="share-button" type="button">SHARE INVITATION ↗</button>
+      <a class="action" href="https://wa.me/?text=You%20are%20warmly%20invited%20to%20the%20wedding%20of%20Sumanth%20Jain%20%26%20Sinchana%20P%20Jain%20on%2025%20December%202026%20and%20reception%20on%2027%20December%202026.%20We%20hope%20you%20can%20join%20us!" target="_blank" rel="noopener">RSVP ON WHATSAPP ↗</a>
+    </div>
+    <footer>WITH LOVE · SUMANTH & SINCHANA</footer>
+  </main>
+
+  <script>
+    // Event times are interpreted in India Standard Time (UTC+05:30).
+    const events = [
+      { id: 'wedding-countdown', date: '2026-12-25T12:25:00+05:30' },
+      { id: 'reception-countdown', date: '2026-12-27T12:30:00+05:30' }
+    ];
+    function updateCountdown(target) {
+      const el = document.getElementById(target.id);
+      const distance = new Date(target.date).getTime() - Date.now();
+      if (distance <= 0) {
+        el.innerHTML = '<span class="digit"><b>♥</b><small>CELEBRATING</small></span>';
+        return;
+      }
+      const days = Math.floor(distance / 86400000);
+      const hours = Math.floor((distance % 86400000) / 3600000);
+      const minutes = Math.floor((distance % 3600000) / 60000);
+      const seconds = Math.floor((distance % 60000) / 1000);
+      el.innerHTML = [
+        [days, 'DAYS'], [hours, 'HRS'], [minutes, 'MINS'], [seconds, 'SECS']
+      ].map(([n, label]) => `<span class="digit"><b>${String(n).padStart(2,'0')}</b><small>${label}</small></span>`).join('');
+    }
+    function tick() { events.forEach(updateCountdown); }
+    tick(); setInterval(tick, 1000);
+
+    document.getElementById('share-button').addEventListener('click', async () => {
+      const shareData = {
+        title: 'Sumanth Jain & Sinchana P Jain — Wedding Invitation',
+        text: 'You are warmly invited to celebrate our wedding on 25 December 2026 and reception on 27 December 2026.'
+      };
+      if (navigator.share) {
+        try { await navigator.share(shareData); } catch (e) {}
+      } else {
+        try {
+          await navigator.clipboard.writeText(location.href);
+          alert('Invitation link copied. You can now share it on WhatsApp.');
+        } catch (e) {
+          prompt('Copy your invitation link:', location.href);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
